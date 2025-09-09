@@ -2,14 +2,13 @@
 
 These are implementation notes for creating login/auth endpoints for a Node.js service, actualy example come from my other repo "kgf-backend"
 
-## Mental model: guest list, lock, wristband, bouncer
+## The Model
 
 - Guest list (DB): store proof, not the secret. Only keep a one-way password hash.
 - Lock (bcrypt): unique salt + cost factor slows brute-force attacks.
 - Wristband (JWT): signed token proving identity for a short time.
 - Bouncer (middleware): checks the wristband on protected routes.
 
-Remember: “Hash, don’t store” and “The bouncer checks the wristband.”
 
 ---
 
@@ -26,7 +25,7 @@ Lowercase emails consistently to avoid duplicates.
 
 ---
 
-## Bcrypt password hashing (why and how)
+## Bcrypt password hashing
 
 Why: Salts make hashes unique; cost factor slows guessing. If DB leaks, attackers still don’t have passwords.
 
@@ -59,7 +58,7 @@ Contract:
 
 ---
 
-## JWT signing and middleware (the wristband and bouncer)
+## JWT signing and middleware
 
 Why: Stateless identity with expiry. Signed so the client can’t forge it.
 
@@ -92,11 +91,10 @@ function authenticateToken(req, res, next) {
 module.exports = { signAccessToken, authenticateToken };
 ```
 
-Hook: “Tokens expire; short-lived is safer.”
 
 ---
 
-## Input validation (fail fast)
+## Input validation
 
 ```js
 // src/middleware/validators.js
