@@ -4,6 +4,15 @@ End-to-end instructions for wiring a frontend to this backend’s auth.
 
 Works with any frontend; includes a minimal vanilla JS example and a React example.
 
+## IMPORTANT
+User authentication (best)
+
+Users log in (OAuth, JWT, sessions/cookies).
+
+API only responds if the request has a valid token/session.
+
+✅ This is how most production apps work.
+
 ---
 
 ## 1) Prerequisites
